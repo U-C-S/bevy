@@ -16,6 +16,7 @@ use bevy::{
     },
     camera_controller::free_camera::{FreeCamera, FreeCameraPlugin},
     color::palettes::css::WHITE,
+    dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin},
     feathers::{dark_theme::create_dark_theme, theme::UiTheme, FeathersPlugins},
     light::{
         atmosphere::{
@@ -99,6 +100,19 @@ fn main() {
             FreeCameraPlugin,
             FeathersPlugins,
             WireframePlugin::default(),
+            FpsOverlayPlugin {
+                config: FpsOverlayConfig {
+                    text_config: TextFont {
+                        font_size: FontSize::Px(24.0),
+                        font: default(),
+                        ..default()
+                    },
+                    text_color: Color::srgb(0.0, 0.0, 0.0),
+                    refresh_interval: core::time::Duration::from_millis(250),
+                    enabled: true,
+                    frame_time_graph_config: default(),
+                },
+            },
         ))
         .insert_resource(args.clone())
         .insert_resource(ClearColor(Color::BLACK))
