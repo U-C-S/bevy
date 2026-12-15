@@ -12,6 +12,7 @@ bevy = { path = "../../../", features = [
   "bevy_feathers",
   "web_asset_cache",
   "bevy_dev_tools",
+  "render_dev_tools",
 ] }
 
 argh = "0.1"
