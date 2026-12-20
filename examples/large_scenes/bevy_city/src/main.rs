@@ -44,6 +44,7 @@ use crate::{
 
 mod assets;
 mod generate_city;
+mod model;
 mod settings;
 
 #[derive(FromArgs, Resource, Clone)]
